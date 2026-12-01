@@ -206,13 +206,18 @@ if ($('.heroA')) { introA().catch(terminar).finally(rotarFotos); }
 
 /* ---------- mapa: se carga cuando se acerca ---------- */
 const mapa = $('[data-mapa]');
-if (mapa) new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting) return; o.disconnect();
+let mapaPuesto = false;
+const ponerMapa = () => {
+  if (mapaPuesto) return; mapaPuesto = true;
   const f = document.createElement('iframe');
   f.src = mapa.dataset.mapa; f.title = 'Mapa: La Posadita en La Juanita, José Ignacio'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
   f.onload = () => $('.mapa__cargando', mapa)?.remove();
   mapa.append(f);
-}, { rootMargin: '600px' }).observe(mapa);
+};
+if (mapa) {
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ponerMapa(); } }, { rootMargin: '600px' }).observe(mapa);
+  addEventListener('load', () => setTimeout(ponerMapa, 6000), { once: true });
+}
 
 /* ---------- llavero flotante: aparece después del hero, no tapa el tablero en el celu ni el pie ---------- */
 const flota = $('.flota');

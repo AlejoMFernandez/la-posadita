@@ -1,0 +1,141 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+  "id": "la-posadita",
+  "nombre": "La Posadita",
+  "pais": "UY",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "59899642203",
+  "instagram": "laposadita_joseignacio",
+  "prefijoPedido": "LP",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "marca": {
+    "logo": "img/logo.png",
+    "logoPanel": "img/logo-claro.png",
+    "logoClaro": "img/logo-claro.png",
+    "favicon": "img/favicon.png",
+    "isotipo": "",
+    "colores": {
+      "fondo": "#FBF7EF",
+      "superficie": "#FFFFFF",
+      "texto": "#262D36",
+      "primario": "#B8461A",
+      "acento": "#137C83",
+      "borde": "#D8CFBF"
+    },
+    "fuentes": {
+      "titulos": "'LG', 'League Gothic', 'Arial Narrow', sans-serif",
+      "texto": "'Onest', system-ui, sans-serif",
+      "googleFonts": ""
+    },
+    "estilo": {
+      "forma": "recta",
+      "sombra": "suave",
+      "borde": "1px",
+      "mayusculas": true
+    }
+  },
+  "modulos": {
+    "carta": false,
+    "carrito": false,
+    "reservas": false,
+    "estadias": true,
+    "admin": true
+  },
+  "horarios": {
+    "lun": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "mar": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "mie": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "jue": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "vie": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "sab": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ],
+    "dom": [
+      [
+        "00:00",
+        "23:59"
+      ]
+    ]
+  },
+  "estadias": {
+    "habitaciones": [
+      {
+        "id": "doble",
+        "nombre": "Doble Clásica",
+        "descripcion": "Para 2 · baño privado y terraza propia",
+        "capacidad": 2,
+        "foto": "img/u001.webp"
+      },
+      {
+        "id": "loft",
+        "nombre": "Loft",
+        "descripcion": "55 m² · dormitorio, living y cocina-comedor",
+        "capacidad": 4,
+        "foto": "img/u011.webp"
+      },
+      {
+        "id": "duplex",
+        "nombre": "Dúplex",
+        "descripcion": "Matrimonial arriba, 2 individuales abajo",
+        "capacidad": 4,
+        "foto": "img/u066.webp"
+      },
+      {
+        "id": "bungalow",
+        "nombre": "Bungalow",
+        "descripcion": "Monoambiente independiente con cocina y baño",
+        "capacidad": 2,
+        "foto": "img/u055.webp"
+      }
+    ],
+    "tarifas": {
+      "base": {},
+      "temporadas": []
+    },
+    "sena": 0,
+    "minNoches": 1,
+    "maxNoches": 30,
+    "diasAdelante": 365,
+    "checkin": [
+      "14:00",
+      "20:00"
+    ],
+    "checkout": "10:00"
+  },
+  "textos": {
+    "estWA": "Hola La Posadita! Quiero reservar directo: {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
+    "comentario": "Comentario (si viene tu mascota, hora de llegada…)"
+  }
+}

@@ -136,6 +136,8 @@
   },
   "textos": {
     "estWA": "Hola La Posadita! Quiero reservar directo: {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
-    "comentario": "Comentario (si viene tu mascota, hora de llegada…)"
+    "comentario": "Comentario (si viene tu mascota, hora de llegada…)",
+    "estPedida": "¡Pedido enviado!",
+    "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Gastón te responde por WhatsApp con la disponibilidad y la tarifa."
   }
 }

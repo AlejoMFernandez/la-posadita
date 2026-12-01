@@ -50,7 +50,7 @@ function armarTablero(host, { titulo = '¿Con qué llave te quedás?', mini = 'C
     <div class="tablero__cab"><p class="mini">${mini}</p><h2>${titulo}</h2></div>
     <div class="tablero__riel"></div>
     <div class="tablero__llaves" role="list"></div>
-    <p class="tablero__pie">Reservás directo con <b>Gastón</b>, sin intermediarios · tu mascota también viene</p>
+    <p class="tablero__pie">Reservás directo con <b>Gastón</b>, sin intermediarios</p>
     <div class="ficha" role="dialog" aria-modal="false" aria-label="Unidad elegida" aria-hidden="true">
       <div class="ficha__foto"><div class="cargando"></div><img alt="" width="900" height="600" decoding="async"><span class="ficha__tag"></span></div>
       <div class="ficha__txt">
@@ -115,7 +115,8 @@ function armarTablero(host, { titulo = '¿Con qué llave te quedás?', mini = 'C
     $('h3', ficha).textContent = u.nombre; $('.ficha__pers', ficha).textContent = u.pers;
     $('.ficha__desc', ficha).textContent = u.desc; $('.ficha__tag', ficha).textContent = 'Tu llave';
     $('.ficha__chips', ficha).innerHTML = u.chips.map((c) => `<span>${c}</span>`).join('');
-    img.classList.remove('ok'); carg.hidden = false; img.alt = `${u.nombre} de La Posadita`;
+    img.classList.add('limpia'); img.classList.remove('ok'); img.removeAttribute('src'); void img.offsetWidth; img.classList.remove('limpia');
+    carg.hidden = false; img.alt = `${u.nombre} de La Posadita`;
     img.onload = () => { img.classList.add('ok'); carg.hidden = true; };
     img.src = u.foto; if (img.complete && img.naturalWidth) img.onload();
     $('[data-reservar]', ficha).dataset.hab = u.id;
@@ -171,7 +172,7 @@ async function introA() {
   const ty = (innerHeight * 0.42) - (r.top + r.height * s * 0.5) ;
   casa.style.opacity = 1; casa.style.animation = 'none';
   casa.style.transform = `translate(0, ${ty}px) scale(${s})`;
-  clavo.style.opacity = 1;
+  clavo.style.opacity = 1; fotos[0].classList.add('on');
   const sw = casa.animate(Array.from({ length: 13 }, (_, i) => { const t = i / 12; return { transform: `translate(0, ${ty}px) scale(${s}) rotate(${(-10 * Math.exp(-3.6 * t) * Math.cos(t * 6 * Math.PI / 2 * 1.5)).toFixed(2)}deg)`, offset: t }; }),
     { duration: 1000 * k, easing: 'linear' });
   await sw.finished;
@@ -179,7 +180,6 @@ async function introA() {
   clavo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
   const g = casa.animate([{ transform: `translate(0, ${ty}px) scale(${s})` }, { transform: 'none' }], { duration: 650 * k, easing: 'cubic-bezier(.7,0,.2,1)' });
   casa.style.transform = '';
-  setTimeout(() => fotos[0].classList.add('on'), 380 * k);
   await g.finished;
   terminar();
   pie.forEach((el, i) => { el.style.opacity = ''; vaiven(el, { desde: -6, dur: 900, delay: i * 90, origen: '50% 0' }); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 90, fill: 'backwards' }); });
@@ -219,7 +219,7 @@ const flota = $('.flota');
 if (flota) {
   const vis = new Map();
   const upd = () => {
-    const tapa = vis.get('inicio') || vis.get('llegar') || (celu() && vis.get('llaves'));
+    const tapa = vis.get('inicio') || vis.get('llegar') || vis.get('llaves');
     flota.classList.toggle('on', !tapa);
     flota.setAttribute('aria-hidden', tapa ? 'true' : 'false'); flota.tabIndex = tapa ? -1 : 0;
   };

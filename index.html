@@ -25,7 +25,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/sinintro/.test(loc
 </script>
 <link rel="preload" href="fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <main>
@@ -55,15 +55,51 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/sinintro/.test(loc
   </div>
 </section>
 
-<!-- WOW: el tablero de llaves -->
-<section class="wow" id="llaves" aria-label="Las unidades">
-  <div class="wow__intro rv">
-    <p>Cuatro formas de quedarse alrededor de la misma pileta. Tocá una llave y mirá dónde te quedás.</p>
-    <ul class="servicios" aria-label="En la casa">
-      <li>Pileta con deck</li><li>Parrillero</li><li>Bicis sin cargo</li><li>Estacionamiento</li><li>Wifi</li>
-    </ul>
+<!-- UNIDADES: como en una plataforma de reservas -->
+<section class="unidades" id="unidades" aria-labelledby="t-unidades">
+  <div class="sec-cab">
+    <div class="sec-cab__tit rv">
+      <p class="sub-cartel">Cuatro formas de quedarse</p>
+      <h2 class="tit" id="t-unidades">Elegí dónde te quedás</h2>
+    </div>
+    <div class="filtro rv" style="--d:1" role="group" aria-label="¿Cuántos son?">
+      <span class="filtro__lbl">¿Cuántos son?</span>
+      <button type="button" class="chip" data-cuantos="2" aria-pressed="false">2</button>
+      <button type="button" class="chip" data-cuantos="3" aria-pressed="false">3</button>
+      <button type="button" class="chip" data-cuantos="4" aria-pressed="false">4</button>
+    </div>
   </div>
-  <div class="rv" data-tablero></div>
+  <div class="unid-grid" data-unidades></div>
+  <p class="unid-nota rv">Más de 4: <a href="https://wa.me/59899642203?text=Hola%20La%20Posadita!%20Somos%20m%C3%A1s%20de%204%2C%20%C2%BFc%C3%B3mo%20nos%20pueden%20alojar%3F" target="_blank" rel="noopener">escribinos y armamos la combinación</a>.</p>
+</section>
+
+<!-- WOW: un día en La Posadita -->
+<section class="dia" id="dia" aria-labelledby="t-dia" data-dia>
+  <div class="dia__cab rv">
+    <p class="sub-cartel">Un día en La Posadita</p>
+    <h2 class="tit" id="t-dia">Mové el sol por el techo</h2>
+  </div>
+  <div class="dia__escena rv" style="--d:1">
+    <div class="dia__casa">
+      <div class="dia__ventana" data-ventana></div>
+      <svg class="dia__borde" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="d" points="0,30 29,0 100,42 100,100 0,100"/><polygon class="m" points="0,15 30,0 100,21 100,100 0,100"/></svg>
+      <div class="dia__tarjeta" aria-live="polite"><span class="dia__hora" data-hora></span><b data-titulo></b><span class="dia__texto" data-texto></span></div>
+    </div>
+    <button type="button" class="dia__sol" data-sol aria-label="Mover el sol: cambiá la hora del día"><span></span></button>
+  </div>
+  <div class="dia__horas" role="tablist" aria-label="Momentos del día" data-horas></div>
+</section>
+
+<!-- GALERÍA: conocé la casa -->
+<section class="galeria" id="casa" aria-labelledby="t-casa">
+  <div class="sec-cab">
+    <div class="sec-cab__tit rv">
+      <p class="sub-cartel">Conocé la casa</p>
+      <h2 class="tit" id="t-casa">Todas las fotos, por lugar</h2>
+    </div>
+    <div class="chips rv" style="--d:1" role="tablist" aria-label="Lugares" data-cats></div>
+  </div>
+  <div class="mosaico rv" data-mosaico></div>
 </section>
 
 <!-- PIE: cómo llegar + contacto -->
@@ -78,7 +114,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/sinintro/.test(loc
       <h2 class="pie__tit">Cómo llegar</h2>
       <p class="pie__dir">República Argentina s/n<br>La Juanita, José Ignacio<br>Maldonado, Uruguay</p>
       <p class="pie__mar">A 300 m del mar.</p>
-      <dl class="pie__horas"><dt>Check-in</dt><dd>14:00 a 20:00 hs</dd><dt>Salida</dt><dd>hasta las 10:00 hs</dd></dl>
+      <dl class="pie__horas"><dt>Check-in</dt><dd>desde las 16:00 hs</dd><dt>Salida</dt><dd>hasta las 12:00 hs</dd></dl>
       <div class="pie__acc">
         <button class="llavero claro" type="button" data-reservar>Reservá directo</button>
         <a class="pie__wa" href="https://wa.me/59899642203?text=Hola%20La%20Posadita!%20Quer%C3%ADa%20consultar%20disponibilidad." target="_blank" rel="noopener">Escribinos al 099 642 203</a>
@@ -96,8 +132,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/sinintro/.test(loc
 </footer>
 </main>
 
+<div class="visor" data-visor hidden role="dialog" aria-modal="true" aria-label="Fotos">
+  <div class="visor__barra"><span class="visor__tit" data-visor-tit></span><span class="visor__cont" data-visor-cont></span><button type="button" class="visor__x" data-visor-x aria-label="Cerrar fotos">×</button></div>
+  <div class="visor__pista" data-visor-pista></div>
+  <button type="button" class="visor__flecha visor__flecha--ant" data-visor-ant aria-label="Foto anterior">‹</button>
+  <button type="button" class="visor__flecha visor__flecha--sig" data-visor-sig aria-label="Foto siguiente">›</button>
+  <div class="visor__pie" data-visor-pie></div>
+</div>
+
 <button class="llavero flota" type="button" data-reservar aria-hidden="true" tabindex="-1">Reservá directo</button>
 
-<script type="module" src="js/main.js?v=4"></script>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

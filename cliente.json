@@ -49,43 +49,43 @@
     "lun": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "mar": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "mie": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "jue": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "vie": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "sab": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ],
     "dom": [
       [
         "00:00",
-        "23:59"
+        "23:30"
       ]
     ]
   },
@@ -96,28 +96,28 @@
         "nombre": "Doble Clásica",
         "descripcion": "Para 2 · baño privado y terraza propia",
         "capacidad": 2,
-        "foto": "img/u001.webp"
+        "foto": "img/u/doble-1-s.webp"
       },
       {
         "id": "loft",
         "nombre": "Loft",
         "descripcion": "55 m² · dormitorio, living y cocina-comedor",
         "capacidad": 4,
-        "foto": "img/u011.webp"
+        "foto": "img/u/loft-1-s.webp"
       },
       {
         "id": "duplex",
         "nombre": "Dúplex",
         "descripcion": "Matrimonial arriba, 2 individuales abajo",
         "capacidad": 4,
-        "foto": "img/u066.webp"
+        "foto": "img/u/duplex-1-s.webp"
       },
       {
         "id": "bungalow",
         "nombre": "Bungalow",
-        "descripcion": "Monoambiente independiente con cocina y baño",
-        "capacidad": 2,
-        "foto": "img/u055.webp"
+        "descripcion": "Monoambiente independiente con cocina y baño · 2 a 4",
+        "capacidad": 4,
+        "foto": "img/u/bungalow-1-s.webp"
       }
     ],
     "tarifas": {
@@ -129,10 +129,10 @@
     "maxNoches": 30,
     "diasAdelante": 365,
     "checkin": [
-      "14:00",
-      "20:00"
+      "16:00",
+      "23:30"
     ],
-    "checkout": "10:00"
+    "checkout": "12:00"
   },
   "textos": {
     "estWA": "Hola La Posadita! Quiero reservar directo: {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
